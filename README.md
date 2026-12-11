@@ -10,6 +10,7 @@
 
 [<img src="https://img.shields.io/static/v1?label=&message=lxml&color=brightgreen" />](https://github.com/topics/lxml) [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping)
 
+- [What is lxml?](#what-is-lxml)
 - [Installation](#installation)
 - [Creating a simple XML document](#creating-a-simple-xml-document)
 - [The Element class](#the-element-class)
@@ -20,10 +21,26 @@
 - [Handling HTML with lxml.html](#handling-html-with-lxmlhtml)
 - [lxml web scraping tutorial](#lxml-web-scraping-tutorial)
 - [Conclusion](#conclusion)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 In this lxml Python tutorial, we will explore the lxml library. We will go through the basics of creating XML documents and then jump on processing XML and HTML documents. Finally, we will put together all the pieces and see how to extract data using lxml. 
 
-For a detailed explanation, see our [blog post](https://oxy.yt/BrAk).
+For a detailed explanation, see our [blog post](https://oxylabs.io/blog/lxml-tutorial?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877).
+
+## What is lxml?
+
+[lxml](https://lxml.de/) is a Python library for processing XML and HTML. It binds the C
+libraries `libxml2` and `libxslt`, which is why it is markedly faster than Python's own parsers,
+and it supports full XPath 1.0 and XSLT — neither of which Beautiful Soup offers natively.
+
+Two modules do most of the work. `lxml.etree` handles well-formed XML, with an API close to the
+standard library's `ElementTree`. `lxml.html` is the forgiving parser for real web pages, which
+are rarely valid XML. This tutorial covers building documents, parsing them, querying with
+XPath, and then applying all of it to a live page.
 
 ## Installation
 
@@ -283,4 +300,55 @@ for country in countries:
 
 ## Conclusion
 
-If you wish to find out more about XML Processing and Web Scraping With lxml, see our [blog post](https://oxy.yt/BrAk).
+If you wish to find out more about XML Processing and Web Scraping With lxml, see our [blog post](https://oxylabs.io/blog/lxml-tutorial?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Building XML | Documents assembled from `Element` and `SubElement` rather than string concatenation |
+| Text and attributes | Setting and reading node text and attributes on a built tree |
+| Parsing files | An XML file read from disk into a tree you can query |
+| Finding nodes | `find`, `findall` and XPath over a parsed document |
+| HTML handling | `lxml.html` for real-world markup that is not well-formed XML |
+| Web scraping | A live page parsed and reduced to the fields you want, end to end |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### lxml or Beautiful Soup?
+
+lxml is faster and gives you XPath; Beautiful Soup has a gentler API and can use lxml underneath as its parser. For large documents or complex queries, lxml directly. For quick extraction, either. See the [Beautiful Soup tutorial](https://github.com/oxylabs/web-scraping-data-parsing-beautiful-soup).
+
+### When do I use `lxml.html` instead of `lxml.etree`?
+
+Whenever the input is a web page. `etree` expects well-formed XML and raises on the unclosed tags that ordinary HTML is full of; `lxml.html` recovers from them the way a browser does.
+
+### Why does my XPath return an empty list?
+
+Usually a namespace or a leading-slash problem. `//tag` searches the whole document, `./tag` only direct children of the current node. For namespaced XML, pass a `namespaces` dict to `xpath()`.
+
+### Can lxml fetch pages as well as parse them?
+
+`lxml.html.parse` accepts a URL, but it has no proxy, retry or rendering support. Fetch with `requests` or [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877) and hand the result to lxml.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877) — managed fetching and rendering, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877)
+- [lxml tutorial](https://oxylabs.io/blog/lxml-tutorial?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877) — the full write-up of this tutorial
+- [Beautiful Soup parsing tutorial](https://github.com/oxylabs/beautiful-soup-parsing-tutorial)
+- [How to parse XML in Python](https://github.com/oxylabs/how-to-parse-xml-in-python)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=lxml-tutorial&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
